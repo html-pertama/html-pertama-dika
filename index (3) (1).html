@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Hello, World!</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+      <h1 class="title">Hello World!</h1>
+      <p id="currentTime"></p>
+      <script src="script.js"></script>
+  </body>
+</html<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JB DIKA SMIBU STORE - Jual Beli Akun & Diamond</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #0b1020;
+      color: white;
+    }
+
+    header {
+      background: linear-gradient(135deg, #151d38, #30206b);
+      padding: 35px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: #cbd5ff;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 25px 15px;
+    }
+
+    .search {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: #171e35;
+      color: white;
+      margin-bottom: 18px;
+      outline: none;
+    }
+
+    .categories {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .categories button {
+      border: none;
+      padding: 10px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+      background: #202a49;
+      color: white;
+    }
+
+    .categories button.active,
+    .categories button:hover {
+      background: #6c4cff;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: #151c31;
+      border: 1px solid #252e4d;
+      border-radius: 15px;
+      overflow: hidden;
+      transition: .2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #765cff;
+    }
+
+    .card-img {
+      height: 150px;
+      background: linear-gradient(135deg, #252e62, #532b7e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 50px;
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #292e52;
+      color: #aeb8ff;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      margin-bottom: 8px;
+    }
+
+    .price {
+      color: #65f39b;
+      font-size: 20px;
+      font-weight: bold;
+      margin: 12px 0;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #6c4cff;
+      color: white;
+      font-weight: bold;
+    }
+
+    .btn:hover {
+      background: #8068ff;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 40px;
+      color: #9299b4;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 15px;
+      color: #7f88a7;
+    }
+
+    /* MODAL */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.75);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      width: 100%;
+      max-width: 450px;
+      background: #151c31;
+      border-radius: 16px;
+      padding: 25px;
+      position: relative;
+    }
+
+    .close {
+      position: absolute;
+      right: 18px;
+      top: 12px;
+      font-size: 25px;
+      cursor: pointer;
+      color: #aaa;
+    }
+
+    .modal-content h2 {
+      margin-bottom: 15px;
+      padding-right: 25px;
+    }
+
+    .detail {
+      color: #b8bfd7;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .wa {
+      background: #20c76b;
+    }
+
+    .wa:hover {
+      background: #18ae5b;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>🎮 JB DIKA STORE</h1>
+  <p>Jual Beli Akun Game & Top Up Terpercaya</p>
+</header>
+
+<div class="container">
+
+  <input
+    type="text"
+    id="search"
+    class="search"
+    placeholder="🔎 Cari akun, diamond, UC..."
+  >
+
+  <div class="categories">
+    <button class="active" onclick="filterCategory('Semua', this)">
+      Semua
+    </button>
+
+    <button onclick="filterCategory('Free Fire', this)">
+      🔥 Free Fire
+    </button>
+
+    <button onclick="filterCategory('Mobile Legends', this)">
+      ⚔️ Mobile Legends
+    </button>
+
+    <button onclick="filterCategory('PUBG', this)">
+      🔫 PUBG
+    </button>
+
+    <button onclick="filterCategory('Top Up', this)">
+      💎 Top Up
+    </button>
+  </div>
+
+  <div class="products" id="products"></div>
+
+  <div class="empty" id="empty">
+    Produk tidak ditemukan.
+  </div>
+
+</div>
+
+<footer>
+  © 2026 JB DIKA Store • Semua transaksi dilakukan dengan kesepakatan pembeli & penjual.
+</footer>
+
+
+<!-- MODAL DETAIL PRODUK -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+
+    <span class="close" onclick="closeModal()">×</span>
+
+    <h2 id="modalTitle"></h2>
+
+    <div class="detail">
+      <p id="modalCategory"></p>
+      <p id="modalDescription"></p>
+      <p class="price" id="modalPrice"></p>
+    </div>
+
+    <button class="btn wa" onclick="orderWhatsApp()">
+      💬 Order via WhatsApp
+    </button>
+
+  </div>
+</div>
+
+
+<script>
+
+  /*
+    ==========================================
+    PENGATURAN TOKO
+    ==========================================
+  */
+
+  // GANTI DENGAN NOMOR WHATSAPP KAMU
+  // Format: 628xxxxxxxxxx
+  const WHATSAPP_NUMBER = "6285134355728";
+
+
+  /*
+    ==========================================
+    DATA PRODUK
+    ==========================================
+  */
+
+  const products = [
+
+    {
+      id: 1,
+      name: "Akun FF Sultan Lv 65",
+      category: "Free Fire",
+      price: 750000,
+      icon: "🔥",
+      description:
+        "Akun Free Fire level 65. Banyak skin dan bundle. Detail lengkap dapat ditanyakan kepada admin."
+    },
+
+    {
+      id: 2,
+      name: "Akun FF Murah",
+      category: "Free Fire",
+      price: 150000,
+      icon: "🔥",
+      description:
+        "Akun Free Fire harga murah untuk pemain baru."
+    },
+
+    {
+      id: 3,
+      name: "Akun ML Mythic",
+      category: "Mobile Legends",
+      price: 850000,
+      icon: "⚔️",
+      description:
+        "Akun Mobile Legends rank Mythic dengan koleksi hero dan skin."
+    },
+
+    {
+      id: 4,
+      name: "Akun ML Collector",
+      category: "Mobile Legends",
+      price: 1500000,
+      icon: "⚔️",
+      description:
+        "Akun ML dengan koleksi skin premium. Silakan tanyakan detail kepada admin."
+    },
+
+    {
+      id: 5,
+      name: "Akun PUBG Mobile",
+      category: "PUBG",
+      price: 600000,
+      icon: "🔫",
+      description:
+        "Akun PUBG Mobile dengan berbagai item dan outfit."
+    },
+
+    {
+      id: 6,
+      name: "Diamond Free Fire 100 DM",
+      category: "Top Up",
+      price: 15000,
+      icon: "💎",
+      description:
+        "Top up Diamond Free Fire 100 DM."
+    },
+
+    {
+      id: 7,
+      name: "Diamond Mobile Legends 86 DM",
+      category: "Top Up",
+      price: 25000,
+      icon: "💎",
+      description:
+        "Top up Diamond Mobile Legends 86 DM."
+    },
+
+    {
+      id: 8,
+      name: "PUBG UC 60",
+      category: "Top Up",
+      price: 18000,
+      icon: "💰",
+      description:
+        "Top up PUBG Mobile 60 UC."
+    }
+
+  ];
+
+
+  let currentCategory = "Semua";
+  let selectedProduct = null;
+
+
+  /*
+    FORMAT RUPIAH
+  */
+
+  function formatRupiah(number) {
+
+    return new Intl.NumberFormat("id-ID", {
+      style: "currency",
+      currency: "IDR",
+      maximumFractionDigits: 0
+    }).format(number);
+
+  }
+
+
+  /*
+    TAMPILKAN PRODUK
+  */
+
+  function renderProducts() {
+
+    const container = document.getElementById("products");
+    const empty = document.getElementById("empty");
+    const searchValue =
+      document.getElementById("search").value.toLowerCase();
+
+    container.innerHTML = "";
+
+    const filtered = products.filter(product => {
+
+      const matchCategory =
+        currentCategory === "Semua" ||
+        product.category === currentCategory;
+
+      const matchSearch =
+        product.name.toLowerCase().includes(searchValue) ||
+        product.category.toLowerCase().includes(searchValue);
+
+      return matchCategory && matchSearch;
+
+    });
+
+
+    if (filtered.length === 0) {
+
+      empty.style.display = "block";
+
+      return;
+
+    }
+
+    empty.style.display = "none";
+
+
+    filtered.forEach(product => {
+
+      const card = document.createElement("div");
+
+      card.className = "card";
+
+      card.innerHTML = `
+
+        <div class="card-img">
+          ${product.icon}
+        </div>
+
+        <div class="card-body">
+
+          <span class="badge">
+            ${product.category}
+          </span>
+
+          <h3>
+            ${product.name}
+          </h3>
+
+          <div class="price">
+            ${formatRupiah(product.price)}
+          </div>
+
+          <button
+            class="btn"
+            onclick="showDetail(${product.id})"
+          >
+            Lihat Detail
+          </button>
+
+        </div>
+
+      `;
+
+      container.appendChild(card);
+
+    });
+
+  }
+
+
+  /*
+    FILTER KATEGORI
+  */
+
+  function filterCategory(category, button) {
+
+    currentCategory = category;
+
+    document
+      .querySelectorAll(".categories button")
+      .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    renderProducts();
+
+  }
+
+
+  /*
+    PENCARIAN
+  */
+
+  document
+    .getElementById("search")
+    .addEventListener("input", renderProducts);
+
+
+  /*
+    DETAIL PRODUK
+  */
+
+  function showDetail(id) {
+
+    selectedProduct =
+      products.find(product => product.id === id);
+
+    document.getElementById("modalTitle").textContent =
+      selectedProduct.name;
+
+    document.getElementById("modalCategory").textContent =
+      "Kategori: " + selectedProduct.category;
+
+    document.getElementById("modalDescription").textContent =
+      selectedProduct.description;
+
+    document.getElementById("modalPrice").textContent =
+      formatRupiah(selectedProduct.price);
+
+    document.getElementById("modal").style.display = "flex";
+
+  }
+
+
+  /*
+    TUTUP MODAL
+  */
+
+  function closeModal() {
+
+    document.getElementById("modal").style.display = "none";
+
+  }
+
+
+  /*
+    ORDER WHATSAPP
+  */
+
+  function orderWhatsApp() {
+
+    if (!selectedProduct) return;
+
+    const message =
+      `Halo Admin, saya ingin membeli:%0A%0A` +
+      `Produk: ${selectedProduct.name}%0A` +
+      `Kategori: ${selectedProduct.category}%0A` +
+      `Harga: ${formatRupiah(selectedProduct.price)}%0A%0A` +
+      `Apakah produk masih tersedia?`;
+
+    const url =
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+
+    window.open(url, "_blank");
+
+  }
+
+
+  /*
+    TUTUP MODAL JIKA KLIK DI LUAR
+  */
+
+  window.onclick = function(event) {
+
+    const modal = document.getElementById("modal");
+
+    if (event.target === modal) {
+
+      closeModal();
+
+    }
+
+  };
+
+
+  /*
+    JALANKAN
+  */
+
+  renderProducts();
+
+</script>
+
+</body>
+</html>
